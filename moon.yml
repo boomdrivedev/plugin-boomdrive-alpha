@@ -1,0 +1,64 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# The workspace as a whole: what spans the tree, each check one task
+# (one-task-per-check).
+
+# The tree's files, which root:format and root:commits read. moon walks the
+# root project's globs on disk, not through git, so each entry of
+# .gitignore is negated here, and an entry added there is added here.
+fileGroups:
+  tree:
+    - '/**/*'
+    - '!/**/.devenv/**'
+    - '!/**/.devenv.flake.nix'
+    - '!/**/devenv.local.nix'
+    - '!/**/.pre-commit-config.yaml'
+    - '!/**/.moon/cache/**'
+    - '!/result'
+    - '!/result/**'
+    - '!/**/.DS_Store'
+
+tasks:
+  # Every formatter treefmt.nix configures, writing nothing it would change
+  # and keeping no cache outside the tree. It reads every tracked file: one
+  # that no formatter claims and no exclude names fails it
+  # (each-tracked-file-has-a-formatter).
+  format:
+    command: 'treefmt --ci'
+    inputs: ['@group(tree)', '/devenv.nix', '/devenv.lock']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # statix over the tree's Nix, devenv.nix and treefmt.nix, by the statix
+  # devenv.nix pins. A folder that adds a language adds its linter in a task
+  # of its own.
+  lint:
+    script: 'statix check devenv.nix && statix check treefmt.nix'
+    inputs: ['/devenv.nix', '/treefmt.nix', '/devenv.lock']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # Each commit since the newest release tag is a Conventional Commit by
+  # .versionrc, checked by the commit-msg hook's convco, so one convco
+  # checks every commit (check-commits.sh; tools-at-their-pinned-versions):
+  # a session can skip the hook, and a version is named from the messages.
+  # A commit `git revert` wrote is not checked. It reads only the commits' messages,
+  # with no key and no network
+  # (a-check-that-reads-only-a-changes-declaration-is-in-the-static-layer).
+  # Its inputs are the tree's files, so every candidate runs it, and its
+  # cache is off, since what it reads is the history.
+  commits:
+    command: 'sh check-commits.sh'
+    inputs: ['@group(tree)']
+    tags: [check-fast, check-static]
+    options: {cache: false, runFromWorkspaceRoot: true}
+  # The license of each dependency the tree resolves
+  # (a-tools-dependencies-leave-its-license-free): the plugin ships its
+  # folders' files and no package, so it fails each manifest or lockfile of
+  # a package manager the tree holds, tracked or not yet added, which it
+  # cannot yet read (a-gate-check-fails-what-it-cannot-read;
+  # check-licenses.sh). It reads git's list of the tree's files, so its
+  # cache is off.
+  licenses:
+    command: 'sh check-licenses.sh'
+    inputs: ['@group(tree)']
+    tags: [check-fast, check-static]
+    options: {cache: false, runFromWorkspaceRoot: true}

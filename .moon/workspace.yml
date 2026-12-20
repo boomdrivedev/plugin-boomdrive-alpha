@@ -1,0 +1,25 @@
+# moon runs the plugin's checks: the root alone, holding what spans the
+# tree (each-part-is-a-moon-project). A folder of the plugin's becomes a
+# project of its own once it holds code with checks of its own. A branch's
+# policy requires checks by tag (.config/sluice.toml):
+#   check-static  the root's format, lint, commits and licenses, which run
+#                 no test: the one tag that every branch of every boomdrive
+#                 kit requires (the user, 2026-12-03)
+# Each check is tagged with its layer too, which agents and people run by
+# hand and no gate requires:
+#   check-fast    the same four, and a project's tests once it has some
+# No task reads a Markdown file for its words (no-task-reads-markdown).
+# A task whose inputs are identical to a run that passed on this host, in
+# any worktree, replays from .moon/cache/outputs (a link into the git common
+# dir, made by devenv.nix) instead of running again.
+$schema: 'https://moonrepo.dev/schemas/workspace.json'
+
+projects:
+  root: '.'
+
+# --affected compares against the merge-base with main.
+vcs:
+  client: 'git'
+  defaultBranch: 'main'
+
+telemetry: false
