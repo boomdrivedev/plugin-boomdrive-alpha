@@ -1,0 +1,18 @@
+{"schema":"sluice/log@1","at":"2026-12-22T17:42:45Z","event":"submitted","id":1,"head":"b5e0b816a98e33be4367297ea1e66e1755cf3ed0"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:42:46Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:42:49Z","event":"opened","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:42:49Z","event":"claimed","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:42:49Z","event":"testing","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","submissions":[1],"place":"sluice/try/bolt/plugin-boomdrive-alphas-format-check-changes-no-file/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:03Z","event":"running","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"ran","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","task":"root:commits","hash":"d2c6e53ef04419e90bb416093ec0150063e54f3b33cfdd9ff505ed53ef929985","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"ran","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","task":"root:format","hash":"f1505c59e68762dd061ee974d5f78b1130482d1631dc1b33dd2ee8534a9a637a","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"ran","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","task":"root:licenses","hash":"c348f75822215bf5b36dc90737f5740291d085ff58c8934705f09fa06c1e9527","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"ran","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","task":"root:lint","hash":"b9a06b6713a0c89f613bac7fc0940a2608f31b25ed2f2582e20898adab065ca4","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"detail","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","detail":{"took_ms":318,"estimate_ms":388,"changed":["moon.yml"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"ended","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"result","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:06Z","event":"landing","ids":[1],"from":"2ae4b2086e0599b62364b9894df173477f0b3a1a","to":"7948996468a78bae49026b2f4ed1d67d705da32b"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:10Z","event":"released","place":"sluice/try/bolt/plugin-boomdrive-alphas-format-check-changes-no-file/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:10Z","event":"closed","combination":"1d065c406c18798c333b4cbab13fbcbd3e47537a","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:13Z","event":"landed","ids":[1],"to":"7948996468a78bae49026b2f4ed1d67d705da32b"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:43:15Z","event":"pending","id":1,"notification":"1:landed","why":"no session recorded"}
